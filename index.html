@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6557e8">
+<title>Цифровой кабинет учителя</title>
+<style>
+:root{--ink:#242447;--muted:#747493;--purple:#6557e8;--pink:#f06aa8;--blue:#55a8f5;--mint:#45c7a2;--yellow:#ffc85a;--bg:#f6f6ff;--card:#fff;--line:#ecebfa;--shadow:0 12px 34px rgba(56,48,125,.09)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif}
+button,input{font:inherit}button{cursor:pointer}.app{min-height:100vh}.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100vw - 1220px)/2));position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}.brand-mark{width:44px;height:44px;border-radius:15px;background:linear-gradient(135deg,#7b6cf3,#ee78b4);display:grid;place-items:center;color:#fff;font-size:23px;box-shadow:0 7px 16px #a99df366}.brand strong{display:block;font-size:15px}.brand small{color:var(--muted);font-size:11px}
+.nav{display:flex;gap:22px;align-items:center}.nav a{font-size:13px;text-decoration:none;color:#656582;font-weight:650}.nav a:hover{color:var(--purple)}.top-actions{display:flex;gap:10px;align-items:center}.btn{border:0;border-radius:13px;padding:12px 17px;font-weight:750;font-size:13px}.btn-primary{background:var(--purple);color:white;box-shadow:0 7px 16px #6557e833}.btn-soft{background:#f0efff;color:var(--purple)}.menu-btn{display:none;background:#f2f0ff;border:0;border-radius:12px;padding:10px 12px;color:var(--purple);font-size:20px}
+main{max-width:1220px;margin:auto;padding:30px 22px 70px}.hero{position:relative;overflow:hidden;border-radius:30px;padding:48px 48px 44px;background:linear-gradient(115deg,#6557e8 0%,#8a69e9 48%,#ec78b2 100%);color:#fff;box-shadow:0 18px 40px #7666d533;display:grid;grid-template-columns:1.3fr .7fr;align-items:center;min-height:310px}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:#ffffff12}.hero:before{width:300px;height:300px;right:18%;top:-190px}.hero:after{width:220px;height:220px;right:-50px;bottom:-130px}
+.eyebrow{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;font-weight:800;opacity:.82}.hero h1{font-size:clamp(30px,4vw,48px);line-height:1.08;margin:14px 0 14px;max-width:650px}.hero p{font-size:15px;line-height:1.65;max-width:560px;color:#f4f0ff;margin:0 0 24px}.hero .btn{background:#fff;color:#594bd1;padding:14px 20px}.hero-art{position:relative;z-index:1;display:flex;justify-content:center;align-items:center;min-height:210px}.orb{width:190px;height:190px;border-radius:48px;background:linear-gradient(145deg,#ffffff4d,#ffffff17);border:1px solid #ffffff66;transform:rotate(-8deg);display:grid;place-items:center;font-size:94px;box-shadow:inset 0 1px 20px #ffffff33,0 22px 40px #3d2c8a33}.floating{position:absolute;background:#fff;color:#5d50d3;padding:11px 14px;border-radius:15px;font-size:12px;font-weight:800;box-shadow:0 10px 25px #33227b33}.f1{top:20px;left:0;transform:rotate(-7deg)}.f2{right:0;bottom:20px;transform:rotate(6deg)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:38px 0 18px}.section-head h2{font-size:23px;margin:0 0 5px}.section-head p{color:var(--muted);font-size:13px;margin:0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}.stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:flex;align-items:center;gap:13px}.stat-icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:21px}.stat strong{display:block;font-size:18px}.stat small{color:var(--muted);font-size:11px}
+.toolbar{display:flex;gap:12px;align-items:center;margin:20px 0 16px;flex-wrap:wrap}.search{flex:1;min-width:220px;position:relative}.search input{width:100%;border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px 16px 14px 43px;outline:none;color:var(--ink)}.search input:focus{border-color:#a49cf5;box-shadow:0 0 0 3px #6557e815}.search span{position:absolute;left:15px;top:12px;font-size:17px;color:#8d8bab}.filters{display:flex;gap:7px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:#fff;color:#777594;padding:10px 14px;border-radius:12px;font-size:12px;font-weight:750}.chip.active{background:#eeeaff;border-color:#d8d2ff;color:#5c4fd0}
+.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.category{border:1px solid var(--line);background:#fff;border-radius:20px;padding:18px;text-align:left;transition:.2s;min-height:145px;position:relative;overflow:hidden;color:var(--ink)}.category:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#d8d2ff}.category .emoji{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:25px;margin-bottom:13px}.category strong{display:block;font-size:14px}.category small{display:block;color:var(--muted);font-size:11px;margin-top:5px}.category .arrow{position:absolute;right:17px;top:19px;color:#aaa8c4}
+.content-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.resource{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.2s}.resource:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.resource-top{height:116px;display:grid;place-items:center;font-size:48px;position:relative}.resource-top:after{content:"";position:absolute;width:100px;height:100px;border-radius:50%;background:#ffffff38;right:20px;top:-50px}.resource-body{padding:17px}.resource-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}.tag{font-size:10px;font-weight:800;padding:6px 9px;border-radius:8px;background:#f1efff;color:#6255d7}.tag.premium{background:#fff3d9;color:#9c6b08}.resource h3{font-size:16px;margin:0 0 7px}.resource p{font-size:12px;line-height:1.5;color:var(--muted);margin:0 0 15px;min-height:36px}.resource-foot{display:flex;justify-content:space-between;align-items:center}.resource-foot small{font-size:11px;color:var(--muted)}.open-link{border:0;background:#f1efff;color:#5e51d4;padding:9px 12px;border-radius:10px;font-weight:800;font-size:11px}.open-link.locked{background:#fff3d9;color:#95680c}.empty{grid-column:1/-1;background:#fff;border:1px dashed #d8d5ef;border-radius:18px;padding:30px;text-align:center;color:var(--muted)}
+.banner{margin-top:34px;border-radius:23px;padding:24px 28px;background:linear-gradient(100deg,#e8f8f3,#eaf1ff);display:flex;justify-content:space-between;align-items:center;gap:20px}.banner h3{margin:0 0 6px;font-size:18px}.banner p{margin:0;color:#66768a;font-size:12px;line-height:1.5}.banner .btn{white-space:nowrap;background:#fff;color:#398c78}
+footer{border-top:1px solid var(--line);background:#fff;padding:25px 22px;color:var(--muted);font-size:11px}.footer-inner{max-width:1220px;margin:auto;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.modal-backdrop{position:fixed;inset:0;background:#211c4a88;display:none;place-items:center;padding:20px;z-index:50}.modal-backdrop.show{display:grid}.modal{max-width:430px;width:100%;background:#fff;border-radius:24px;padding:26px;box-shadow:0 25px 80px #1d174a55;position:relative}.modal h3{margin:0 0 8px;font-size:21px}.modal p{color:var(--muted);font-size:13px;line-height:1.6}.modal-close{position:absolute;right:17px;top:14px;border:0;background:#f3f2fb;border-radius:10px;padding:7px 10px}.modal .btn{margin-top:10px}
+@media(max-width:900px){.nav{display:none}.menu-btn{display:block}.topbar{padding:0 18px}.category-grid{grid-template-columns:repeat(2,1fr)}.content-grid{grid-template-columns:repeat(2,1fr)}.hero{padding:36px 30px}.hero-art .orb{width:155px;height:155px;font-size:76px}}
+@media(max-width:620px){main{padding:18px 14px 48px}.topbar{height:66px}.brand strong{font-size:13px}.brand-mark{width:39px;height:39px}.top-actions .btn{display:none}.top-actions .admin-trigger{display:inline-block;padding:9px 10px;font-size:11px}.hero{grid-template-columns:1fr;padding:30px 24px 22px;border-radius:23px}.hero h1{font-size:34px}.hero p{font-size:13px}.hero-art{min-height:150px;margin-top:8px}.hero-art .orb{width:125px;height:125px;font-size:62px;border-radius:35px}.f1{left:12%}.f2{right:10%}.stats{gap:8px}.stat{padding:12px 9px;gap:8px}.stat-icon{width:34px;height:34px;font-size:17px}.stat strong{font-size:15px}.stat small{font-size:9px}.section-head{margin-top:30px}.section-head h2{font-size:20px}.category-grid{gap:10px}.category{padding:14px;min-height:132px}.category .emoji{width:42px;height:42px;font-size:22px}.content-grid{grid-template-columns:1fr;gap:12px}.resource-top{height:95px}.banner{padding:20px;align-items:flex-start;flex-direction:column}.banner .btn{width:100%}.filters{width:100%}.chip{flex:1}.footer-inner{flex-direction:column}}
+.mobile-nav{display:none;background:#fff;border-bottom:1px solid var(--line);padding:12px 18px;gap:12px;flex-wrap:wrap}.mobile-nav.show{display:flex}.mobile-nav a{font-size:12px;text-decoration:none;color:#656582;font-weight:700}
+
+/* Панель администратора */
+.admin-backdrop{position:fixed;inset:0;background:#211c4a99;display:none;z-index:60;padding:18px;overflow:auto}.admin-backdrop.show{display:block}
+.admin-panel{max-width:1120px;margin:0 auto;background:#f8f8ff;border-radius:25px;overflow:hidden;box-shadow:0 25px 90px #1d174a55}
+.admin-head{padding:25px 30px;background:linear-gradient(110deg,#6557e8,#a56de6);color:#fff;display:flex;justify-content:space-between;align-items:flex-start}.admin-kicker{font-size:10px;letter-spacing:1.5px;font-weight:800;opacity:.8}.admin-head h2{margin:7px 0 5px;font-size:25px}.admin-head p{margin:0;font-size:12px;color:#eee9ff}.admin-close{border:0;background:#ffffff28;color:#fff;border-radius:11px;padding:9px 12px;font-size:17px}
+.admin-notice{margin:18px 22px 0;background:#fff7e5;border:1px solid #f5e3b6;border-radius:13px;padding:12px 15px;color:#80611c;font-size:11px;line-height:1.5}
+.admin-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px;padding:20px 22px 24px}.admin-form,.admin-list-wrap{background:#fff;border:1px solid var(--line);border-radius:18px;padding:19px;min-width:0}.admin-form h3,.admin-list-head h3{font-size:16px;margin:0 0 15px}.admin-form label{display:block;font-size:11px;font-weight:750;color:#666582;margin:0 0 12px}.admin-form input,.admin-form select,.admin-form textarea{display:block;width:100%;margin-top:6px;border:1px solid #e7e5f4;border-radius:10px;padding:11px 12px;background:#fcfcff;color:var(--ink);outline:none;font-size:12px}.admin-form input:focus,.admin-form select:focus,.admin-form textarea:focus{border-color:#9d92f1;box-shadow:0 0 0 3px #6557e812}.admin-form textarea{resize:vertical}.admin-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.admin-preview{height:76px;border:1px dashed #d9d6ed;border-radius:11px;display:grid;place-items:center;background-size:cover;background-position:center;color:#9997b2;font-size:11px;margin:-2px 0 13px}.admin-form-actions{display:flex;gap:8px;flex-wrap:wrap}.admin-form-actions .btn{padding:11px 13px}.admin-hint{font-size:10px;color:#8987a1;line-height:1.5;margin:12px 0 0}.admin-list-head{display:flex;justify-content:space-between;align-items:center}.admin-list-head h3{margin-bottom:12px}.admin-list-head span{font-size:10px;color:var(--muted)}.admin-resource-list{display:grid;gap:8px;max-height:550px;overflow:auto}.admin-item{display:flex;align-items:center;gap:9px;border:1px solid #eeedf7;border-radius:12px;padding:9px}.admin-item-icon{width:39px;height:39px;flex:0 0 39px;border-radius:11px;background:#f1efff;display:grid;place-items:center;font-size:20px;overflow:hidden}.admin-item-icon img{width:100%;height:100%;object-fit:cover}.admin-item-info{flex:1;min-width:0}.admin-item-info strong{display:block;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.admin-item-info small{display:block;color:var(--muted);font-size:9px;margin-top:4px}.mini-action{border:0;border-radius:8px;padding:7px 8px;background:#f0efff;color:#6255d7;font-size:10px;font-weight:800}.mini-action.danger{background:#fff0f1;color:#c34e63}.admin-empty{font-size:12px;color:var(--muted);padding:20px;text-align:center}
+@media(max-width:760px){.admin-backdrop{padding:8px}.admin-panel{border-radius:18px}.admin-head{padding:20px}.admin-layout{grid-template-columns:1fr;padding:12px}.admin-head h2{font-size:21px}.admin-resource-list{max-height:300px}}
+@media(max-width:430px){.admin-two{grid-template-columns:1fr}.admin-item{gap:6px}.mini-action{padding:7px 6px;font-size:9px}.admin-item-info strong{font-size:10px}}
+
+
+/* Загрузка и запуск HTML-игр */
+.admin-file-note{font-size:10px;color:#777594;margin:-5px 0 12px;line-height:1.45}
+.game-choice-backdrop,.game-player-backdrop{position:fixed;inset:0;background:#211c4a99;display:none;place-items:center;padding:18px;z-index:70}
+.game-choice-backdrop.show,.game-player-backdrop.show{display:grid}
+.game-choice{position:relative;width:min(430px,100%);background:#fff;border-radius:23px;padding:30px;text-align:center;box-shadow:0 25px 80px #1d174a55}
+.game-choice-icon{font-size:45px;margin-bottom:10px}.game-choice h3{font-size:22px;margin:0 0 8px}.game-choice p{font-size:13px;color:var(--muted);margin:0 0 20px}.game-choice-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.game-choice-actions .btn{padding:13px 10px}
+.game-player-backdrop{padding:12px}.game-player{width:min(1200px,100%);height:min(850px,calc(100vh - 24px));background:#fff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 25px 80px #1d174a66}.game-player-head{height:55px;flex:0 0 55px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 14px 0 19px;border-bottom:1px solid var(--line);gap:10px}.game-player-head strong{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.game-player-head>div{display:flex;gap:7px}.game-player-btn{border:0;border-radius:9px;background:#f0efff;color:#5d50d3;padding:9px 11px;font-size:11px;font-weight:800;white-space:nowrap}.game-player iframe{width:100%;height:100%;border:0;background:#fff;flex:1}
+@media(max-width:520px){.game-choice-actions{grid-template-columns:1fr}.game-player-backdrop{padding:0}.game-player{width:100%;height:100%;border-radius:0}.game-player-head{padding:0 9px}.game-player-btn{padding:8px;font-size:10px}}
+
+
+.class-filter{border:1px solid var(--line);background:#fff;color:#686686;border-radius:12px;padding:12px 13px;font-size:12px;font-weight:750;min-width:140px;outline:none}
+.class-filter:focus{border-color:#a49cf5;box-shadow:0 0 0 3px #6557e815}
+@media(max-width:620px){.class-filter{flex:1;min-width:140px}}
+
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <a class="brand" href="#">
+    <span class="brand-mark">✦</span>
+    <span><strong>ЦИФРОВОЙ КАБИНЕТ УЧИТЕЛЯ</strong><small>УЧИТЬ • ИГРАТЬ • СОЗДАВАТЬ</small></span>
+  </a>
+  <nav class="nav"><a href="#subjects">Предметы</a><a href="#resources">Материалы</a><a href="#about">О проекте</a></nav>
+  <div class="top-actions"><button class="btn btn-soft admin-trigger" onclick="openAdmin()">⚙ Управление</button><button class="btn btn-primary" onclick="document.querySelector('#resources').scrollIntoView()">Открыть материалы</button><button class="menu-btn" aria-label="Открыть меню" onclick="toggleMenu()">☰</button></div>
+</header>
+<nav class="mobile-nav" id="mobileNav"><a href="#subjects" onclick="toggleMenu()">Предметы</a><a href="#resources" onclick="toggleMenu()">Материалы</a><a href="#about" onclick="toggleMenu()">О проекте</a></nav>
+<main>
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Ваш помощник в подготовке к урокам</div>
+      <h1>Уроки, которые<br>запоминаются!</h1>
+      <p>Игры, тренажёры, генераторы и готовые материалы для ярких и эффективных уроков в начальной школе.</p>
+      <button class="btn" onclick="document.querySelector('#subjects').scrollIntoView({behavior:'smooth'})">Исследовать кабинет&nbsp; →</button>
+    </div>
+    <div class="hero-art"><div class="orb">📚</div><div class="floating f1">🎮 Учимся играя</div><div class="floating f2">✨ Создаём легко</div></div>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><span class="stat-icon" style="background:#eeeaff">🎯</span><div><strong>Для 1–4 классов</strong><small>Начальная школа</small></div></div>
+    <div class="stat"><span class="stat-icon" style="background:#fff1df">🧩</span><div><strong>Интерактивно</strong><small>Игры и тренажёры</small></div></div>
+    <div class="stat"><span class="stat-icon" style="background:#e5f8f1">🌈</span><div><strong>В одном месте</strong><small>Материалы учителя</small></div></div>
+  </section>
+
+  <section id="subjects">
+    <div class="section-head"><div><h2>Выбери предмет</h2><p>Материалы и инструменты по направлениям</p></div></div>
+    <div class="category-grid">
+      <button class="category" onclick="filterSubject('Русский язык')"><span class="arrow">↗</span><span class="emoji" style="background:#ffe8f1">🔤</span><strong>Русский язык</strong><small>Грамматика, орфография, речь</small></button>
+      <button class="category" onclick="filterSubject('Математика')"><span class="arrow">↗</span><span class="emoji" style="background:#e9efff">➗</span><strong>Математика</strong><small>Примеры, задачи, таблицы</small></button>
+      <button class="category" onclick="filterSubject('Литературное чтение')"><span class="arrow">↗</span><span class="emoji" style="background:#fff2d9">📖</span><strong>Литературное чтение</strong><small>Чтение и понимание текста</small></button>
+      <button class="category" onclick="filterSubject('Познание мира')"><span class="arrow">↗</span><span class="emoji" style="background:#e5f8ee">🌍</span><strong>Познание мира</strong><small>Окружающий мир и открытия</small></button>
+      <button class="category" onclick="filterSubject('Цифровая грамотность')"><span class="arrow">↗</span><span class="emoji" style="background:#eeeaff">💻</span><strong>Цифровая грамотность</strong><small>Алгоритмы и цифровые навыки</small></button>
+      <button class="category" onclick="filterSubject('Межпредметное')"><span class="arrow">↗</span><span class="emoji" style="background:#ffeddf">🎨</span><strong>Межпредметное</strong><small>Творческие задания и проекты</small></button>
+      <button class="category" onclick="filterSubject('Все')"><span class="arrow">↗</span><span class="emoji" style="background:#e3f5ff">🧰</span><strong>Инструменты учителя</strong><small>Доски, конструкторы, сервисы</small></button>
+      <button class="category" onclick="filterSubject('Все')"><span class="arrow">↗</span><span class="emoji" style="background:#fce9ff">✨</span><strong>Все материалы</strong><small>Открыть полную библиотеку</small></button>
+    </div>
+  </section>
+
+  <section id="resources">
+    <div class="section-head"><div><h2>Библиотека материалов</h2><p>Подборка цифровых ресурсов для работы на уроке</p></div></div>
+    <div class="toolbar">
+      <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Найти игру, тренажёр или материал..." oninput="renderResources()"></label>
+      <select id="classFilter" class="class-filter" aria-label="Фильтр по классу" onchange="setClassFilter(this.value)">
+        <option>Все классы</option><option>1 класс</option><option>2 класс</option><option>3 класс</option><option>4 класс</option>
+      </select>
+      <div class="filters">
+        <button class="chip active" data-filter="Все" onclick="setFilter('Все',this)">Все</button>
+        <button class="chip" data-filter="Бесплатно" onclick="setFilter('Бесплатно',this)">Бесплатные</button>
+        <button class="chip" data-filter="Премиум" onclick="setFilter('Премиум',this)">Премиум</button>
+      </div>
+    </div>
+    <div class="content-grid" id="resourceGrid"></div>
+  </section>
+
+  <section class="banner" id="about">
+    <div><h3>Ваши идеи — в готовые материалы</h3><p>Цифровой кабинет будет пополняться новыми играми, генераторами и полезными разработками для педагогов.</p></div>
+    <button class="btn" onclick="showModal('Предложить материал','На следующем этапе добавим форму, через которую можно будет отправлять идеи и запросы на новые материалы.')">Предложить идею ✨</button>
+  </section>
+</main>
+<footer><div class="footer-inner"><span>© 2026 Цифровой кабинет учителя</span><span>Образовательные материалы для педагогов Казахстана</span><span>Демонстрационная версия сайта</span></div></footer>
+</div>
+<div class="modal-backdrop" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal"><button class="modal-close" onclick="closeModal()">✕</button><h3 id="modalTitle">Информация</h3><p id="modalText"></p><button class="btn btn-primary" onclick="closeModal()">Понятно</button></div></div>
+
+<div class="game-choice-backdrop" id="gameChoiceBackdrop" onclick="if(event.target===this)closeGameChoice()">
+  <section class="game-choice" role="dialog" aria-modal="true" aria-labelledby="gameChoiceTitle">
+    <button class="modal-close" onclick="closeGameChoice()">✕</button>
+    <div class="game-choice-icon">🎮</div><h3 id="gameChoiceTitle">Как открыть игру?</h3><p>Выбери удобный способ запуска.</p>
+    <div class="game-choice-actions"><button class="btn btn-primary" onclick="launchGameInside()">▶ Внутри сайта</button><button class="btn btn-soft" onclick="launchGameNewTab()">↗ В новой вкладке</button></div>
+  </section>
+</div>
+<div class="game-player-backdrop" id="gamePlayerBackdrop">
+  <section class="game-player" role="dialog" aria-modal="true" aria-label="Игровое окно">
+    <header class="game-player-head"><strong id="gamePlayerTitle">Игра</strong><div><button class="game-player-btn" onclick="reloadGame()">↻ Перезапустить</button><button class="game-player-btn" onclick="closeGamePlayer()">✕ Закрыть</button></div></header>
+    <iframe id="gameFrame" title="Образовательная HTML-игра" sandbox="allow-scripts allow-forms allow-modals allow-pointer-lock" allow="fullscreen"></iframe>
+  </section>
+</div>
+
+<div class="admin-backdrop" id="adminBackdrop" onclick="if(event.target===this)closeAdmin()">
+  <section class="admin-panel" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <header class="admin-head"><div><div class="admin-kicker">УПРАВЛЕНИЕ САЙТОМ</div><h2 id="adminTitle">Панель администратора</h2><p>Добавляй и редактируй материалы без изменения кода</p></div><button class="admin-close" onclick="closeAdmin()" aria-label="Закрыть">✕</button></header>
+    <div class="admin-notice">☁️ Каталог загружает опубликованные материалы из общей базы Supabase. Изменения через эту панель пока сохраняются только в этом браузере: для безопасного общего добавления и редактирования следующим этапом настроим вход администратора. Содержимое премиум-материалов не загружается публично.</div>
+    <div class="admin-layout">
+      <form id="resourceForm" class="admin-form">
+        <input type="hidden" id="editId">
+        <h3 id="formHeading">Добавить материал</h3>
+        <label>Название материала<input id="rTitle" required maxlength="90" placeholder="Например, Игра «Части речи»"></label>
+        <div class="admin-two">
+          <label>Предмет<select id="rSubject"><option>Русский язык</option><option>Математика</option><option>Литературное чтение</option><option>Познание мира</option><option>Цифровая грамотность</option><option>Межпредметное</option><option>Инструменты учителя</option></select></label>
+          <label>Тип<select id="rType"><option>Игра</option><option>Тренажёр</option><option>Генератор</option><option>Инструмент</option><option>Материал</option><option>Презентация</option><option>Рабочий лист</option></select></label>
+        </div>
+        <div class="admin-two">
+          <label>Класс<select id="rClass"><option>Все классы</option><option>1 класс</option><option>2 класс</option><option>3 класс</option><option>4 класс</option></select></label>
+          <label>Доступ<select id="rAccess"><option>Бесплатно</option><option>Премиум</option></select></label>
+          <label>Значок / эмодзи<input id="rIcon" maxlength="8" value="✨" placeholder="🎮"></label>
+        </div>
+        <label>Краткое описание<textarea id="rDesc" required maxlength="220" rows="3" placeholder="Что получит учитель или ученик?"></textarea></label>
+        <label>Ссылка на материал<input id="rUrl" type="url" placeholder="https://..."></label>
+        <label>Загрузить HTML-игру<input id="rHtml" type="file" accept=".html,.htm,text/html"></label>
+        <div class="admin-file-note" id="htmlFileStatus">Можно загрузить готовую игру в одном HTML-файле (до 450 КБ в этой версии).</div>
+        <label>Или загрузить обложку<input id="rImage" type="file" accept="image/png,image/jpeg,image/webp"></label>
+        <div class="admin-preview" id="imagePreview">Предпросмотр обложки</div>
+        <div class="admin-form-actions"><button class="btn btn-primary" type="submit" id="saveResourceBtn">Сохранить материал</button><button class="btn btn-soft" type="button" onclick="resetResourceForm()">Очистить</button></div>
+        <p class="admin-hint">Если указать ссылку, кнопка «Открыть» будет вести на неё. Для премиум-материалов эта версия пока показывает метку доступа, но не ограничивает скачивание.</p>
+      </form>
+      <div class="admin-list-wrap"><div class="admin-list-head"><h3>Материалы сайта</h3><span id="adminCount"></span></div><div id="adminResourceList" class="admin-resource-list"></div></div>
+    </div>
+  </section>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL='https://sxpfmtzauiygfyhcofww.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_DYhf6yvzg24eGTgiiWjYzw_ImrplTl9';
+const supabaseClient = window.supabase?.createClient
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+  : null;
+
+const defaultResources=[
+ {id:'r1',title:'Тренажёр «Таблица умножения»',subject:'Математика',type:'Игра',access:'Бесплатно',icon:'🔢',desc:'Закрепление таблицы умножения в игровой форме.',color:'linear-gradient(135deg,#dce8ff,#a9c8ff)',url:''},
+ {id:'r2',title:'Игра «Части речи»',subject:'Русский язык',type:'Игра',access:'Бесплатно',icon:'📝',desc:'Учимся различать имя существительное, глагол и прилагательное.',color:'linear-gradient(135deg,#ffe0ed,#ffb6d1)',url:''},
+ {id:'r3',title:'Чтение и понимание текста',subject:'Литературное чтение',type:'Тренажёр',access:'Премиум',icon:'📚',desc:'Тексты, вопросы и задания для развития читательской грамотности.',color:'linear-gradient(135deg,#ffedca,#ffd18a)',url:''},
+ {id:'r4',title:'Генератор математических примеров',subject:'Математика',type:'Генератор',access:'Премиум',icon:'➕',desc:'Подготовка примеров с настройкой сложности и количества.',color:'linear-gradient(135deg,#d8f5ed,#9fe4ce)',url:''},
+ {id:'r5',title:'Игра «Мир вокруг нас»',subject:'Познание мира',type:'Игра',access:'Бесплатно',icon:'🌱',desc:'Интерактивные вопросы об окружающем мире.',color:'linear-gradient(135deg,#e3f5d8,#b8e9a1)',url:''},
+ {id:'r6',title:'Конструктор рабочего листа',subject:'Межпредметное',type:'Генератор',access:'Премиум',icon:'📄',desc:'Сборка заданий и материалов для печати.',color:'linear-gradient(135deg,#eee4ff,#cbb9ff)',url:''},
+ {id:'r7',title:'Интерактивная доска',subject:'Инструменты учителя',type:'Инструмент',access:'Премиум',icon:'🖍️',desc:'Пространство для объяснения, рисования и работы у доски.',color:'linear-gradient(135deg,#dff1ff,#abd9f7)',url:''},
+ {id:'r8',title:'Алгоритмы и циклы',subject:'Цифровая грамотность',type:'Тренажёр',access:'Бесплатно',icon:'🔁',desc:'Знакомство с алгоритмами через наглядные задания.',color:'linear-gradient(135deg,#f1e5ff,#d4b8ff)',url:''},
+ {id:'r9',title:'Шаблоны для рефлексии',subject:'Межпредметное',type:'Материал',access:'Премиум',icon:'💬',desc:'Визуальные способы подведения итогов урока.',color:'linear-gradient(135deg,#ffe8d9,#ffc49e)',url:''}
+];
+const STORAGE_KEY='teacherCabinetResources_v1';
+let resources=loadResources().map(r=>({...r,className:r.className||'Все классы'})),activeFilter='Все',activeSubject='Все',activeClass='Все классы',uploadedImage='',uploadedGameContent='',selectedGameId=null;
+let remoteResources=[];
+function loadResources(){try{const saved=localStorage.getItem(STORAGE_KEY);return saved?JSON.parse(saved):defaultResources.map(x=>({...x}))}catch(e){return defaultResources.map(x=>({...x}))}}
+function persistResources(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(resources))}catch(e){showModal('Не удалось сохранить','Возможно, изображение слишком большое. Попробуй загрузить картинку меньшего размера.');}}
+function mapRemoteResource(row, freeContent=null){
+ const grade=String(row.grade||'Все классы');
+ return {
+  id:'supabase_'+row.id,
+  title:row.title||'Материал без названия',
+  subject:row.subject||'Межпредметное',
+  className:grade==='1'?'1 класс':grade==='2'?'2 класс':grade==='3'?'3 класс':grade==='4'?'4 класс':grade,
+  type:row.material_type||'Материал',
+  access_level:row.access_level||'free',
+  access:(row.access_level||'free').toLowerCase()==='premium'?'Премиум':'Бесплатно',
+  icon:'✨',
+  desc:row.description||'',
+  url:freeContent?.file_url||'',
+  image:row.cover_url||'',
+  htmlContent:freeContent?.html_content||'',
+  launchMode:row.launch_mode||'new_tab',
+  color:'linear-gradient(135deg,#eeeaff,#cbb9ff)',
+  isRemote:true
+ };
+}
+async function loadRemoteResources(){
+ if(!supabaseClient)return;
+ try{
+  const {data:metadata,error}=await supabaseClient
+   .from('materials')
+   .select('id,title,description,subject,grade,material_type,access_level,cover_url,launch_mode,is_published')
+   .eq('is_published',true)
+   .order('created_at',{ascending:false});
+  if(error)throw error;
+  const freeRows=(metadata||[]).filter(row=>(row.access_level||'free').toLowerCase()==='free');
+  let freeContent=[];
+  if(freeRows.length){
+   const ids=freeRows.map(row=>row.id);
+   const {data,error:contentError}=await supabaseClient
+    .from('materials')
+    .select('id,file_url,html_content')
+    .in('id',ids)
+    .eq('is_published',true)
+    .eq('access_level','free');
+   if(contentError)throw contentError;
+   freeContent=content||[];
+  }
+  const contentById=new Map(freeContent.map(row=>[row.id,row]));
+  remoteResources=(metadata||[]).map(row=>mapRemoteResource(row,contentById.get(row.id)||null));
+  const local=loadResources().map(r=>({...r,className:r.className||'Все классы'}));
+  const remoteIds=new Set(remoteResources.map(r=>r.id));
+  resources=[...remoteResources,...local.filter(r=>!remoteIds.has(r.id))];
+  renderResources();
+  if(document.getElementById('adminBackdrop').classList.contains('show'))renderAdminList();
+ }catch(error){
+  console.error('Supabase catalog load failed:',error);
+  showModal('Не удалось загрузить общий каталог','Проверь подключение к интернету и настройки доступа (RLS) таблицы materials в Supabase. Локальные материалы сохранены и остаются доступны в этом браузере.');
+ }
+}
+function esc(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+function safeUrl(value){try{const u=new URL(value);return ['http:','https:'].includes(u.protocol)?u.href:''}catch(e){return ''}}
+function renderResources(){
+ const q=document.getElementById('searchInput').value.toLowerCase().trim();
+ const list=resources.filter(r=>(activeFilter==='Все'||r.access===activeFilter)&&(activeSubject==='Все'||r.subject===activeSubject)&&(activeClass==='Все классы'||r.className==='Все классы'||r.className===activeClass)&&[r.title,r.subject,r.type,r.desc,r.className].join(' ').toLowerCase().includes(q));
+ const grid=document.getElementById('resourceGrid');
+ if(!list.length){grid.innerHTML='<div class="empty">По вашему запросу ничего не найдено. Попробуйте изменить поиск или фильтр.</div>';return}
+ grid.innerHTML=list.map(r=>`<article class="resource"><div class="resource-top" style="${r.image?'background-image:url('+JSON.stringify(r.image)+');background-size:cover;background-position:center':`background:${r.color||'linear-gradient(135deg,#eeeaff,#cbb9ff)'}`}">${r.image?'':esc(r.icon||'✨')}</div><div class="resource-body"><div class="resource-meta"><span class="tag">${esc(r.type)}</span><span class="tag">${esc(r.className||'Все классы')}</span><span class="tag ${r.access==='Премиум'?'premium':''}">${r.access==='Премиум'?'★ Премиум':'✓ Бесплатно'}</span></div><h3>${esc(r.title)}</h3><p>${esc(r.desc)}</p><div class="resource-foot"><small>${esc(r.subject)}</small><button class="open-link ${r.access==='Премиум'?'locked':''}" onclick="openResource('${esc(r.id)}')">${r.htmlContent?'Запустить игру ▶':(r.url?'Перейти ↗':(r.access==='Премиум'?'Подробнее ★':'Открыть →'))}</button></div></div></article>`).join('');
+}
+function setFilter(filter,btn){activeFilter=filter;document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));btn.classList.add('active');renderResources()}
+function setClassFilter(value){activeClass=value;renderResources()}
+function filterSubject(subject){activeSubject=subject;document.querySelector('#resources').scrollIntoView({behavior:'smooth'});renderResources()}
+function openResource(id){
+ const r=resources.find(x=>x.id===id);if(!r)return;
+ if(r.htmlContent){selectedGameId=id;document.getElementById('gameChoiceTitle').textContent='Как открыть: '+r.title;document.getElementById('gameChoiceBackdrop').classList.add('show');return}
+ if(r.url){const url=safeUrl(r.url);if(url)window.open(url,'_blank','noopener,noreferrer');else showModal('Некорректная ссылка','У материала указана недопустимая ссылка. Исправь её в панели администратора.');return}
+ showModal(r.access==='Премиум'?'Премиум-материал':'Материал в каталоге',`«${r.title}» добавлен в библиотеку. Чтобы он открывался, добавь ссылку или HTML-файл игры в панели администратора.`);
+}
+function closeGameChoice(){document.getElementById('gameChoiceBackdrop').classList.remove('show')}
+function launchGameInside(){
+ const r=resources.find(x=>x.id===selectedGameId);if(!r||!r.htmlContent)return;
+ closeGameChoice();document.getElementById('gamePlayerTitle').textContent=r.title;
+ document.getElementById('gameFrame').srcdoc=r.htmlContent;
+ document.getElementById('gamePlayerBackdrop').classList.add('show');
+}
+function launchGameNewTab(){
+ const r=resources.find(x=>x.id===selectedGameId);if(!r||!r.htmlContent)return;
+ const blob=new Blob([r.htmlContent],{type:'text/html;charset=utf-8'});const url=URL.createObjectURL(blob);
+ const opened=window.open(url,'_blank');
+ if(!opened){showModal('Вкладка заблокирована','Разреши всплывающие окна для этого сайта и повтори попытку.');URL.revokeObjectURL(url);return}
+ closeGameChoice();
+}
+function reloadGame(){const r=resources.find(x=>x.id===selectedGameId);if(r&&r.htmlContent)document.getElementById('gameFrame').srcdoc=r.htmlContent}
+function closeGamePlayer(){document.getElementById('gamePlayerBackdrop').classList.remove('show');document.getElementById('gameFrame').srcdoc='';selectedGameId=null}
+function showModal(title,text){document.getElementById('modalTitle').textContent=title;document.getElementById('modalText').textContent=text;document.getElementById('modal').classList.add('show')}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+function toggleMenu(){document.getElementById('mobileNav').classList.toggle('show')}
+function openAdmin(){document.getElementById('adminBackdrop').classList.add('show');renderAdminList()}
+function closeAdmin(){document.getElementById('adminBackdrop').classList.remove('show')}
+function renderAdminList(){
+ const list=document.getElementById('adminResourceList');document.getElementById('adminCount').textContent=resources.length+' шт.';
+ if(!resources.length){list.innerHTML='<div class="admin-empty">Пока нет материалов. Добавь первый с помощью формы.</div>';return}
+ list.innerHTML=resources.map(r=>`<div class="admin-item"><div class="admin-item-icon">${r.image?'<img src="'+r.image+'" alt="">':esc(r.icon||'✨')}</div><div class="admin-item-info"><strong>${esc(r.title)}</strong><small>${esc(r.subject)} · ${esc(r.className||'Все классы')} · ${esc(r.access)}${r.htmlContent?' · HTML-игра':''}${r.isRemote?' · Общая база':''}</small></div>${r.isRemote?'<span class="admin-hint">Управление после настройки входа</span>':`<button class="mini-action" onclick="editResource('${esc(r.id)}')">Изменить</button><button class="mini-action danger" onclick="deleteResource('${esc(r.id)}')">Удалить</button>`}</div>`).join('');
+}
+function resetResourceForm(){
+ document.getElementById('resourceForm').reset();document.getElementById('editId').value='';document.getElementById('rClass').value='Все классы';document.getElementById('rIcon').value='✨';uploadedImage='';uploadedGameContent='';document.getElementById('rHtml').value='';document.getElementById('htmlFileStatus').textContent='Можно загрузить готовую игру в одном HTML-файле (до 450 КБ в этой версии).';document.getElementById('imagePreview').textContent='Предпросмотр обложки';document.getElementById('imagePreview').style.backgroundImage='';document.getElementById('formHeading').textContent='Добавить материал';document.getElementById('saveResourceBtn').textContent='Сохранить материал';
+}
+function editResource(id){
+ const r=resources.find(x=>x.id===id);if(!r)return;
+ document.getElementById('editId').value=r.id;document.getElementById('rTitle').value=r.title;document.getElementById('rSubject').value=r.subject;document.getElementById('rType').value=r.type;document.getElementById('rAccess').value=r.access;document.getElementById('rClass').value=r.className||'Все классы';document.getElementById('rIcon').value=r.icon||'✨';document.getElementById('rDesc').value=r.desc;document.getElementById('rUrl').value=r.url||'';uploadedImage=r.image||'';uploadedGameContent=r.htmlContent||'';
+ document.getElementById('rHtml').value='';document.getElementById('htmlFileStatus').textContent=uploadedGameContent?'HTML-игра уже прикреплена. Выбери новый файл, чтобы заменить её.':'HTML-игра не прикреплена.';
+ const preview=document.getElementById('imagePreview');preview.textContent=uploadedImage?'':'Предпросмотр обложки';preview.style.backgroundImage=uploadedImage?`url("${uploadedImage}")`:'';
+ document.getElementById('formHeading').textContent='Редактировать материал';document.getElementById('saveResourceBtn').textContent='Сохранить изменения';document.getElementById('rTitle').focus();
+}
+function deleteResource(id){const r=resources.find(x=>x.id===id);if(!r)return;if(!confirm('Удалить материал «'+r.title+'»?'))return;resources=resources.filter(x=>x.id!==id);persistResources();renderAdminList();renderResources();if(document.getElementById('editId').value===id)resetResourceForm()}
+document.getElementById('rHtml').addEventListener('change',function(){
+ const file=this.files&&this.files[0];if(!file)return;
+ if(!/\.html?$/i.test(file.name)&&file.type!=='text/html'){showModal('Неверный формат','Загрузи файл с расширением .html или .htm.');this.value='';return}
+ if(file.size>450*1024){showModal('Файл слишком большой','В этой версии размер HTML-файла ограничен 450 КБ, чтобы сохранить его в браузере. Для крупных игр подключим серверное хранилище.');this.value='';return}
+ const reader=new FileReader();
+ reader.onload=()=>{uploadedGameContent=String(reader.result||'');document.getElementById('htmlFileStatus').textContent='Загружен файл: '+file.name+' ('+Math.ceil(file.size/1024)+' КБ).';if(!document.getElementById('rTitle').value)document.getElementById('rTitle').value=file.name.replace(/\.html?$/i,'')};
+ reader.onerror=()=>showModal('Ошибка чтения','Не удалось прочитать HTML-файл. Попробуй выбрать его ещё раз.');
+ reader.readAsText(file,'UTF-8');
+});
+document.getElementById('rImage').addEventListener('change',function(){
+ const file=this.files&&this.files[0];if(!file)return;if(!file.type.startsWith('image/')){showModal('Неверный файл','Выбери изображение PNG, JPG или WEBP.');this.value='';return}
+ if(file.size>900*1024){showModal('Большое изображение','Для хранения в браузере выбери изображение размером до 900 КБ.');this.value='';return}
+ const reader=new FileReader();reader.onload=()=>{uploadedImage=reader.result;const preview=document.getElementById('imagePreview');preview.textContent='';preview.style.backgroundImage=`url("${uploadedImage}")`};reader.readAsDataURL(file);
+});
+document.getElementById('resourceForm').addEventListener('submit',function(e){
+ e.preventDefault();const id=document.getElementById('editId').value||('item_'+Date.now());const old=resources.find(x=>x.id===id);
+ const urlValue=document.getElementById('rUrl').value.trim();const safe=safeUrl(urlValue);if(urlValue&&!safe){showModal('Проверь ссылку','Укажи полный адрес, начинающийся с https:// или http://');return}
+ const item={id,title:document.getElementById('rTitle').value.trim(),subject:document.getElementById('rSubject').value,className:document.getElementById('rClass').value,type:document.getElementById('rType').value,access:document.getElementById('rAccess').value,icon:document.getElementById('rIcon').value.trim()||'✨',desc:document.getElementById('rDesc').value.trim(),url:safe,image:uploadedImage||(old&&old.image)||'',htmlContent:uploadedGameContent||(old&&old.htmlContent)||'',color:old?.color||'linear-gradient(135deg,#eeeaff,#cbb9ff)'};
+ if(old)resources=resources.map(x=>x.id===id?item:x);else resources.unshift(item);
+ persistResources();renderAdminList();renderResources();resetResourceForm();showModal('Сохранено','Материал добавлен в библиотеку сайта. Изменения сохранены в этом браузере.');
+});
+renderResources();
+loadRemoteResources();
+</script>
+</body>
+</html>
